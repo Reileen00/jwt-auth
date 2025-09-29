@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">   
+    <head>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.7.7/axios.min.js"></script>
+
+    </head> 
+    <body>
+        <div>
+            SignUp
+            <input type="text" name="username"placeholder="Username" />
+            <input type="password" name="password" placeholder="Password" />
+            <button onclick="signup()">Sign Up</button>
+            <script>
+                function signup(){
+                    const username = document.getElementById('username').value;
+                    const password = document.getElementById('password').value;
+                    axios.post('http://localhost:3000/signup', {username, password})
+                    alert('Sign Up Successful');
+                }
+            </script>
+        </div>    
+        <div>
+            SignIn
+            <input type="text" name="username"  placeholder="Username" />
+            <input type="password" name="password" placeholder="Password" />
+            <button onclick="signin()">Sign In</button>
+            <script>
+                function signin(){
+                    const username = document.getElementById('username').value;
+                    const password = document.getElementById('password').value;
+                    axios.post('http://localhost:3000/signin', {username, password})
+                    .then((res) => {
+                        localStorage.setItem('token', res.data.token);
+                        alert('Sign In Successful');
+                    })
+                    .catch((err) => {
+                        alert('Sign In Failed');
+                    });
+                }
+            </script>
+        </div>
+        <div>
+            <button onclick="signout()">Sign Out</button>
+            <script>
+                function signout(){
+                    localStorage.removeItem('token');
+                    alert('Sign Out Successful');
+                }
+            </script>
+        </div>
+    <body>
+</html>
